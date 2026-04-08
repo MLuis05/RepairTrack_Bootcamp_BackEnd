@@ -1,0 +1,195 @@
+{
+	"info": {
+		"_postman_id": "153a71fe-9dd5-4763-b0dc-82a12e25d8ee",
+		"name": "RepairTrack",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47136073",
+		"_collection_link": "https://lunar-spaceship-8728198.postman.co/workspace/Diego-Padilla's-Workspace~4362a5b9-033c-4e9e-8cee-744534222749/collection/47136073-153a71fe-9dd5-4763-b0dc-82a12e25d8ee?action=share&source=collection_link&creator=47136073"
+	},
+	"item": [
+		{
+			"name": "Add Vehicle and Order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"vin\": \"ASDERFT12345THVSQ\",\r\n    \"brand\": \"Chevrolet\",\r\n    \"model\": \"Camaro\",\r\n    \"year\": \"1969\",\r\n    \"licensePlate\": \"SCO234\",\r\n    \"owner\": \"Juan Perez\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/vehicles",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"vehicles"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Repair Orders",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/repair-orders",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"repair-orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Repair Order by Order Code",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/repair-orders/code/:orderCode",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"repair-orders",
+						"code",
+						":orderCode"
+					],
+					"variable": [
+						{
+							"key": "orderCode",
+							"value": "ORD-E8BC2U-HVSQ"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Repair logs by Order Id",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/repair-logs/order/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"repair-logs",
+						"order",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Repair logs by Order Code",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/repair-logs/order/:orderCode/logs",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"repair-logs",
+						"order",
+						":orderCode",
+						"logs"
+					],
+					"variable": [
+						{
+							"key": "orderCode",
+							"value": "ORD-MX9AQU-HVSQ"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Post Repair log",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"idOrder\": 1,\r\n  \"stepId\": \"DIAGNOSTIC\",\r\n  \"accepted\": true,\r\n  \"details\": \"Diagnóstico completado y presupuesto preparado.\",\r\n  \"performedBy\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/repair-logs",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"repair-logs"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "vehicleVin",
+			"value": "ASDERFT12345THVSQ",
+			"type": "default"
+		},
+		{
+			"key": "orderCode",
+			"value": "ORD-3CGBRD-HVSQ",
+			"type": "default"
+		}
+	]
+}
